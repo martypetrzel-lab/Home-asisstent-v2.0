@@ -42,6 +42,12 @@ test("weather validates units, forecast and missing fields without inventing val
   const result = parseOpenMeteo(fixture, "Nehvizdy", now);
   assert.equal(result.weather.wind, 12);
   assert.equal(result.weather.description, "Déšť");
+  assert.equal(result.weather.weatherCode, 61);
+  assert.equal(
+    result.weather.observedAt,
+    new Date(Math.floor(now / 1000) * 1000).toISOString(),
+  );
+  assert.equal(result.hourly[0].weatherCode, 61);
   assert.equal(result.weather.rain, 80);
   assert.equal(result.forecast.length, 1);
   assert.equal(result.hourly.length, 2);

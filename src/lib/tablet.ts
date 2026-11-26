@@ -12,6 +12,7 @@ export const tabletDefaults = {
   dimAfter: 60,
   saverAfter: 120,
   reducedMotion: false,
+  weatherEffects: true,
 };
 export function parseTabletPreferences(
   value: Record<string, unknown>,
@@ -44,6 +45,7 @@ export function parseTabletPreferences(
       ? Number(value.saverAfter)
       : 120,
     reducedMotion: value.reducedMotion === true,
+    weatherEffects: value.weatherEffects !== false,
   };
 }
 export function isQuietTime(date: Date, start: string, end: string) {

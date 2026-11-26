@@ -52,6 +52,8 @@ export interface RelayStatus {
   physicalOn?: boolean | null;
 }
 export interface WeatherCurrent {
+  weatherCode?: number;
+  observedAt?: string;
   description?: string;
   humidity?: number | null;
   cloudCover?: number | null;
@@ -77,6 +79,7 @@ export interface WeatherForecast {
   condition: "sunny" | "cloudy" | "rain";
 }
 export interface WeatherHourly {
+  weatherCode?: number;
   timestamp: string;
   temperature: number;
   rain: number;
@@ -151,4 +154,5 @@ export interface Preferences {
   dimAfter: number;
   saverAfter: number;
   reducedMotion: boolean;
+  weatherEffects: boolean;
 }

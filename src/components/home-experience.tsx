@@ -20,6 +20,7 @@ import {
 } from "@/lib/home-experience";
 import { time } from "@/lib/utils";
 const Experience = createContext({
+  quiet: false,
   showClock: () => {},
   timer: { mode: "idle", remaining: 600000 } as KitchenTimer,
   start: (ms: number) => {
@@ -203,6 +204,7 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
   return (
     <Experience.Provider
       value={{
+        quiet: !!mode || timer.mode === "done",
         timer,
         remaining,
         storageError,

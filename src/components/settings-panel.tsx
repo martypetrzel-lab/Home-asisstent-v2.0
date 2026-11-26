@@ -18,6 +18,7 @@ import { useHousehold } from "@/hooks/use-household";
 import { useExperience } from "@/components/home-experience";
 import { FullscreenButton } from "@/components/app-shell";
 import { LiveAccess } from "@/components/live-access";
+import { previewWeather } from "@/components/weather-effects";
 import { PageIntro } from "@/components/pages";
 import { time } from "@/lib/utils";
 function Toggle({
@@ -202,6 +203,51 @@ export function SettingsPanel() {
                   checked={p.reducedMotion}
                   onChange={(reducedMotion) => update({ reducedMotion })}
                 />
+              </Setting>
+              <Setting title="Počasí, které ožívá">
+                <Toggle
+                  label="Animované počasí"
+                  description="Na přehledu podle Open-Meteo a nejbližší hodiny: sníh, déšť, podzimní listí a zimní panáček. Nastavení platí pro tento tablet nebo počítač."
+                  checked={p.weatherEffects}
+                  onChange={(weatherEffects) => update({ weatherEffects })}
+                />
+                <p className="note">
+                  Panáček chodí nad spodním menu. V hodinách a při omezení
+                  pohybu jsou efekty vypnuté. Zimní úklid bez vloček je sezónní
+                  dekorace, nikoli informace o sněhové pokrývce.
+                </p>
+                <div
+                  className="weather-preview-controls"
+                  aria-label="Ukázky počasí"
+                >
+                  {(
+                    [
+                      ["snow", "Sněžení"],
+                      ["leaves", "Listí"],
+                      ["rain", "Déšť"],
+                      ["winter", "Zimní úklid"],
+                    ] as const
+                  ).map(([scene, label]) => (
+                    <button
+                      className="button button-outline"
+                      key={scene}
+                      disabled={!p.weatherEffects || p.reducedMotion}
+                      onClick={() => previewWeather(scene)}
+                    >
+                      Vyzkoušet: {label}
+                    </button>
+                  ))}
+                  <button
+                    className="button button-ghost"
+                    onClick={() => previewWeather("none")}
+                  >
+                    Ukončit ukázku
+                  </button>
+                </div>
+                <p className="note">
+                  Ukázka trvá 20 sekund a nemění skutečnou předpověď. Systémová
+                  volba omezení pohybu má přednost.
+                </p>
               </Setting>
               <Setting title="Váš displej">
                 <div className="settings-fields">

@@ -3,6 +3,7 @@ import { Providers } from "@/hooks/use-home";
 import { AppShell } from "@/components/app-shell";
 import "./globals.css";
 import "@/styles/tablet.css";
+import "@/styles/weather-effects.css";
 export const metadata: Metadata = {
   applicationName: "Home Assistant ESP32",
   appleWebApp: {

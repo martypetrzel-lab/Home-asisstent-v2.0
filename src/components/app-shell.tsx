@@ -26,6 +26,7 @@ import {
   useExperience,
 } from "@/components/home-experience";
 import { PwaRegistration } from "@/components/tablet/pwa-registration";
+import { WeatherEffects } from "@/components/weather-effects";
 const nav = [
   { href: "/", label: "Přehled", icon: LayoutDashboard },
   { href: "/domacnost", label: "Domácnost", icon: House },
@@ -178,6 +179,7 @@ function Interior({ children }: { children: ReactNode }) {
             <span className="status-dot" /> HOME / 03
           </span>
         </footer>
+        <WeatherEffects />
       </div>
     </ExperienceProvider>
   );

@@ -75,7 +75,15 @@ export function parseOpenMeteo(
         c === null
       )
         return [];
-      return [{ timestamp, temperature: t, rain, condition: condition(c) }];
+      return [
+        {
+          timestamp,
+          temperature: t,
+          rain,
+          condition: condition(c),
+          weatherCode: c,
+        },
+      ];
     })
     .slice(0, 24);
   const forecast: WeatherForecast[] = (
@@ -109,6 +117,8 @@ export function parseOpenMeteo(
   };
   return {
     weather: {
+      weatherCode: code,
+      observedAt: observed,
       temperature,
       feelsLike: numeric(current.apparent_temperature, -100, 80),
       wind: numeric(current.wind_speed_10m, 0, 500),

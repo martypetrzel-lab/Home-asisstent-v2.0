@@ -1,5 +1,7 @@
 # Home Assistant 3.0
 
+[Animované počasí](docs/ANIMOVANE_POCASI.md): sníh s lopatou, déšť s deštníkem, podzimní listí s foukačem a sezónní zimní panáček. Nastavení obsahuje vypínač i krátké ukázky.
+
 Nově: [sdílený receptář](docs/RECEPTY.md) pro počítač i tablet (Snídaně, Svačina, Oběd, Večeře). Na přání majitele je přístup včetně úprav a relé bez hesla. `DASHBOARD_ACCESS=private` znovu zapne původní přihlášení.
 
 Český ovládací panel: ESP32 → ověřené HTTPS → Railway → tablet nebo telefon. Nový vzhled navržený modelem Astra, sdílené vzkazy, úkoly a nákupy, kuchyňský časovač, české svátky, Open-Meteo, energie, historie a noční spořič 22–5.

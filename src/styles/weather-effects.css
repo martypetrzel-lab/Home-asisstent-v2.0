@@ -1,0 +1,228 @@
+.weather-effects,
+.weather-effects * {
+  pointer-events: none !important;
+}
+.weather-effects {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  overflow: hidden;
+  contain: layout paint;
+}
+.weather-particles {
+  position: absolute;
+  inset: 0 0 86px;
+  overflow: hidden;
+}
+.weather-particle {
+  position: absolute;
+  left: var(--x);
+  top: -30px;
+  width: var(--size);
+  height: var(--size);
+  animation: weather-fall var(--duration) var(--delay) linear infinite;
+  color: #edf7ff;
+  opacity: 0.65;
+  font-size: calc(var(--size) * 1.8);
+  line-height: 1;
+}
+.scene-snow .weather-particle:nth-child(3n) {
+  opacity: 0.35;
+}
+.scene-leaves .weather-particle {
+  color: #da9d43;
+  opacity: 0.65;
+  animation-name: weather-leaf-fall;
+}
+.scene-leaves .weather-particle:nth-child(3n) {
+  color: #c3663d;
+}
+.scene-leaves .weather-particle:nth-child(3n + 1) {
+  color: #b8a452;
+}
+.weather-particle svg {
+  width: 100%;
+  height: 100%;
+}
+.scene-rain .weather-particle {
+  width: 1px;
+  height: 21px;
+  background: linear-gradient(transparent, #c4e2ef);
+  opacity: 0.3;
+  animation-name: weather-rain-fall;
+}
+.caretaker-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(79px, calc(env(safe-area-inset-bottom) + 76px));
+  height: 110px;
+}
+.caretaker-traveler {
+  position: absolute;
+  left: -140px;
+  width: 108px;
+  height: 115px;
+  animation: caretaker-crossing 100s -12s linear infinite;
+}
+.caretaker-facing {
+  animation: caretaker-turn 100s -12s step-end infinite;
+}
+.weather-caretaker {
+  width: 108px;
+  height: 115px;
+  overflow: visible;
+}
+.caretaker-body {
+  animation: caretaker-bob 0.65s ease-in-out infinite alternate;
+}
+.caretaker-leg {
+  transform-box: view-box;
+  transform-origin: 53px 77px;
+  animation: caretaker-step 0.65s ease-in-out infinite alternate;
+}
+.leg-back {
+  animation-delay: -0.65s;
+}
+.caretaker-shovel {
+  transform-box: view-box;
+  transform-origin: 65px 58px;
+  animation: caretaker-shovel 1.3s ease-in-out infinite alternate;
+}
+.caretaker-gust {
+  animation: caretaker-gust 0.6s ease-in-out infinite alternate;
+}
+.weather-preview-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 16px 0;
+}
+.weather-preview-notice {
+  position: fixed;
+  z-index: 16;
+  right: max(22px, env(safe-area-inset-right));
+  top: 100px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 10px 18px;
+  background: var(--surface-raised);
+  color: var(--amber);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 12px;
+  box-shadow: 0 8px 28px #0003;
+}
+.weather-preview-notice button {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 24px;
+}
+@keyframes weather-fall {
+  0% {
+    transform: translate3d(0, -15px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--drift), calc(50dvh - 50px), 0) rotate(110deg);
+  }
+  100% {
+    transform: translate3d(0, calc(100dvh - 70px), 0) rotate(240deg);
+  }
+}
+@keyframes weather-leaf-fall {
+  from {
+    transform: translate3d(-80px, -20px, 0) rotate(var(--turn));
+  }
+  to {
+    transform: translate3d(var(--drift), calc(100dvh - 70px), 0)
+      rotate(calc(var(--turn) + 500deg));
+  }
+}
+@keyframes weather-rain-fall {
+  from {
+    transform: translate3d(0, -25px, 0) rotate(12deg);
+  }
+  to {
+    transform: translate3d(-100px, calc(100dvh - 70px), 0) rotate(12deg);
+  }
+}
+@keyframes caretaker-crossing {
+  0% {
+    transform: translateX(0);
+  }
+  40%,
+  50% {
+    transform: translateX(calc(100vw + 280px));
+  }
+  90%,
+  100% {
+    transform: translateX(0);
+  }
+}
+@keyframes caretaker-turn {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  45% {
+    transform: scaleX(-1);
+  }
+  95% {
+    transform: scaleX(1);
+  }
+}
+@keyframes caretaker-step {
+  from {
+    transform: rotate(-17deg);
+  }
+  to {
+    transform: rotate(17deg);
+  }
+}
+@keyframes caretaker-bob {
+  from {
+    transform: translateY(-1px);
+  }
+  to {
+    transform: translateY(1px);
+  }
+}
+@keyframes caretaker-shovel {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+@keyframes caretaker-gust {
+  from {
+    opacity: 0.2;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0.8;
+    transform: translateX(4px);
+  }
+}
+@media (max-width: 640px) {
+  .weather-preview-notice {
+    top: 78px;
+    right: 10px;
+  }
+  .caretaker-track {
+    bottom: 83px;
+  }
+  .weather-caretaker,
+  .caretaker-traveler {
+    width: 90px;
+    height: 96px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .weather-effects,
+  .weather-preview-notice {
+    display: none !important;
+  }
+}
