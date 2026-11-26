@@ -18,8 +18,7 @@ export function ConfirmationDialog({
           <Dialog.Title>Přejít na živá data?</Dialog.Title>
           <Dialog.Description>
             Simulovaná měření zmizí. Bez připojeného ESP32 budou hodnoty
-            nedostupné. Ovládání relé vyžaduje přihlášení k serverové bráně a
-            ověřenou polaritu výstupu.
+            nedostupné. Před ovládáním relé ověřte polaritu výstupu.
           </Dialog.Description>
           <div className="actions">
             <Dialog.Close asChild>

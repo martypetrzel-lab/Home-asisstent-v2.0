@@ -18,6 +18,7 @@ export function LiveAccess() {
       return response.json() as Promise<{
         configured: boolean;
         authenticated: boolean;
+        publicAccess: boolean;
       }>;
     },
     refetchInterval: 60000,
@@ -50,6 +51,16 @@ export function LiveAccess() {
       setPending(false);
     }
   }
+  if (session.data?.publicAccess)
+    return (
+      <div className="live-access">
+        <strong>Přístup bez hesla</strong>
+        <p className="note">
+          Přehled, recepty i ovládání relé jsou dostupné bez přihlášení. Přístup
+          má každý, kdo otevře adresu webu.
+        </p>
+      </div>
+    );
   return (
     <div className="live-access">
       <strong>Přístup k serverové bráně</strong>

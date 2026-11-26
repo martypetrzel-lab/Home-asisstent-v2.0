@@ -2,7 +2,7 @@ import {
   jsonResponse,
   readJson,
   sameOrigin,
-  validSession,
+  dashboardAccess,
 } from "@/lib/server-auth";
 import { cloudEnabled } from "@/lib/cloud-store";
 import { cloudForward } from "@/lib/cloud-api";
@@ -21,7 +21,7 @@ const paths = new Set([
 ]);
 type Context = { params: Promise<{ path: string[] }> };
 async function forward(request: Request, context: Context) {
-  if (!validSession(request))
+  if (!dashboardAccess(request))
     return jsonResponse(
       { error: { message: "Pro živé ovládání se přihlaste v Nastavení." } },
       401,

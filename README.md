@@ -1,5 +1,7 @@
 # Home Assistant ESP32 v2.0 — 2.2.0
 
+**Aktuální web:** [sdílený receptář](docs/RECEPTY.md) pro počítač i tablet (Snídaně, Svačina, Oběd, Večeře). Na přání majitele je přístup včetně relé a úprav receptů bez hesla. `DASHBOARD_ACCESS=private` znovu zapne původní přihlášení; starší pokyny níže k heslu platí pro tento soukromý režim. Firmware se touto změnou nemění.
+
 Český tabletový dashboard a kompletní Arduino IDE sketch ESP32: dva DHT22, solární INA219, potvrzované řízení GPIO relé, místní API, přihlášení, diagnostika a omezená historie. Premium rozhraní a landscape kiosk zůstávají zachované. **Fyzické zařízení nebylo testováno ani flashováno.**
 
 ![Tabletový přehled](docs/screenshots/kiosk-1280x800.jpg)

@@ -10,6 +10,7 @@ import {
 } from "react";
 import {
   ArrowUpRight,
+  BookOpen,
   ChartNoAxesCombined,
   CloudSun,
   House,
@@ -32,6 +33,7 @@ import { PwaRegistration } from "@/components/tablet/pwa-registration";
 const nav = [
   { href: "/", label: "Přehled", icon: LayoutDashboard },
   { href: "/domacnost", label: "Domácnost", icon: House },
+  { href: "/recepty", label: "Recepty", icon: BookOpen },
   { href: "/pocasi", label: "Počasí", icon: CloudSun },
   { href: "/energie", label: "Energie", icon: Zap },
   { href: "/historie", label: "Historie", icon: ChartNoAxesCombined },
@@ -349,7 +351,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="workspace">
         <DashboardHeader />
         <main id="main">
-          {(isError || !online || stale) && (
+          {path !== "/recepty" && (isError || !online || stale) && (
             <div role="alert" className="error-banner">
               <WifiOff size={20} />
               <div>
@@ -375,7 +377,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               </Button>
             </div>
           )}
-          {isLoading && (
+          {path !== "/recepty" && isLoading && (
             <div role="status" className="loading-bar">
               Načítání měření…
             </div>

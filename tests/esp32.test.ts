@@ -67,6 +67,7 @@ test("signed sessions, origin checks, bounded bodies and fail-closed gateway", a
   const original = { ...process.env };
   const originalFetch = global.fetch;
   try {
+    process.env.DASHBOARD_ACCESS = "private";
     process.env.DASHBOARD_PASSWORD = "test-password-long-enough";
     process.env.SESSION_SECRET =
       "test-session-secret-long-enough-32-characters";

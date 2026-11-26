@@ -1,5 +1,7 @@
 import {
   authConfigured,
+  dashboardAccess,
+  dashboardPublic,
   cookieHeader,
   equalSecret,
   jsonResponse,
@@ -14,7 +16,8 @@ let failures = 0,
 export async function GET(request: Request) {
   return jsonResponse({
     configured: authConfigured(),
-    authenticated: validSession(request),
+    authenticated: dashboardAccess(request),
+    publicAccess: dashboardPublic(),
   });
 }
 export async function POST(request: Request) {
