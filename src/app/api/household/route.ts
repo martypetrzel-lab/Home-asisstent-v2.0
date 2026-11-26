@@ -4,11 +4,11 @@ import {
   jsonResponse,
   readJson,
   sameOrigin,
-  validSession,
+  dashboardAccess,
 } from "@/lib/server-auth";
 export const runtime = "nodejs";
 async function householdRequest(request: Request, importing = false) {
-  if (!validSession(request))
+  if (!dashboardAccess(request))
     return jsonResponse({ error: { message: "Nejprve se přihlaste." } }, 401);
   if (request.method !== "GET" && !sameOrigin(request))
     return jsonResponse(

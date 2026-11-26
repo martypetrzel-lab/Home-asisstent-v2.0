@@ -1,6 +1,11 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 export const sessionCookie = "home-session";
 const lifetime = 12 * 60 * 60;
+// This household dashboard intentionally allows public viewing and control.
+// Set DASHBOARD_ACCESS=private to require the existing password again.
+export const dashboardPublic = () => process.env.DASHBOARD_ACCESS !== "private";
+export const dashboardAccess = (request: Request) =>
+  dashboardPublic() || validSession(request);
 export function authConfigured() {
   return (
     (process.env.DASHBOARD_PASSWORD?.length || 0) >= 16 &&

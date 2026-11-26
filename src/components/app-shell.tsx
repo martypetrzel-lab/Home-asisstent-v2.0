@@ -5,6 +5,7 @@ import { useEffect, useState, type ReactNode, type CSSProperties } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   House,
+  BookOpen,
   LayoutDashboard,
   Zap,
   ChartNoAxesCombined,
@@ -28,6 +29,7 @@ import { PwaRegistration } from "@/components/tablet/pwa-registration";
 const nav = [
   { href: "/", label: "Přehled", icon: LayoutDashboard },
   { href: "/domacnost", label: "Domácnost", icon: House },
+  { href: "/recepty", label: "Recepty", icon: BookOpen },
   { href: "/energie", label: "Energie", icon: Zap },
   { href: "/historie", label: "Historie", icon: ChartNoAxesCombined },
   { href: "/nastaveni", label: "Nastavení", icon: Settings },
@@ -131,6 +133,7 @@ export function DashboardHeader() {
   );
 }
 function Interior({ children }: { children: ReactNode }) {
+  const path = usePathname();
   const { preferences } = usePreferences(),
     { isError, error, online, stale, refetch } = useHome();
   const variables = {
@@ -148,7 +151,7 @@ function Interior({ children }: { children: ReactNode }) {
           Přejít k obsahu
         </a>
         <DashboardHeader />
-        {(isError || !online || stale) && (
+        {path !== "/recepty" && (isError || !online || stale) && (
           <div className="connection-banner" role="status">
             <WifiOff size={16} />
             <span>

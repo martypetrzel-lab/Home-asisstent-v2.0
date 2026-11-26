@@ -52,12 +52,13 @@ test("Zápisky přežijí restart, řeší konflikt a import neopakují", () => 
   rmSync(dir, { recursive: true });
 });
 test("Domácnost vyžaduje přihlášení a stejný původ zápisu", async () => {
-  assert.equal(
-    (await GET(new Request("https://home.test/api/household"))).status,
-    401,
-  );
   const previous = { ...process.env };
   try {
+    process.env.DASHBOARD_ACCESS = "private";
+    assert.equal(
+      (await GET(new Request("https://home.test/api/household"))).status,
+      401,
+    );
     process.env.DASHBOARD_PASSWORD = "test-password-123456";
     process.env.SESSION_SECRET = "s".repeat(40);
     process.env.DASHBOARD_ORIGIN = "https://home.test";

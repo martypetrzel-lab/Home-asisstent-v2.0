@@ -36,6 +36,7 @@ if (process.argv[2] === "icons") {
   const routes = [
     "/",
     "/domacnost",
+    "/recepty",
     "/pocasi",
     "/energie",
     "/historie",
