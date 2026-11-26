@@ -13,6 +13,7 @@ export const tabletDefaults = {
   saverAfter: 120,
   reducedMotion: false,
   weatherEffects: true,
+  morningAnnouncement: false,
 };
 export function parseTabletPreferences(
   value: Record<string, unknown>,
@@ -46,6 +47,7 @@ export function parseTabletPreferences(
       : 120,
     reducedMotion: value.reducedMotion === true,
     weatherEffects: value.weatherEffects !== false,
+    morningAnnouncement: value.morningAnnouncement === true,
   };
 }
 export function isQuietTime(date: Date, start: string, end: string) {

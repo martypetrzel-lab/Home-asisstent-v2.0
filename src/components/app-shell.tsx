@@ -27,6 +27,7 @@ import {
 } from "@/components/home-experience";
 import { PwaRegistration } from "@/components/tablet/pwa-registration";
 import { WeatherEffects } from "@/components/weather-effects";
+import { MorningAnnouncementProvider } from "@/components/morning-announcement";
 const nav = [
   { href: "/", label: "Přehled", icon: LayoutDashboard },
   { href: "/domacnost", label: "Domácnost", icon: House },
@@ -143,44 +144,49 @@ function Interior({ children }: { children: ReactNode }) {
   } as CSSProperties;
   return (
     <ExperienceProvider>
-      <div
-        style={variables}
-        className={`app-shell ${preferences.dim ? "manual-dim" : ""} ${preferences.reducedMotion ? "reduced-motion" : ""} ${preferences.flipped ? "flipped" : ""}`}
-      >
-        <PwaRegistration />
-        <a className="skip-link" href="#main">
-          Přejít k obsahu
-        </a>
-        <DashboardHeader />
-        {path !== "/recepty" && (isError || !online || stale) && (
-          <div className="connection-banner" role="status">
-            <WifiOff size={16} />
-            <span>
-              {!online
-                ? "Internet není dostupný. Připojení obnovíme automaticky."
-                : stale
-                  ? "Čekáme na čerstvá měření z ESP32."
-                  : error?.message || "ESP32 se zatím neozvalo."}
+      <MorningAnnouncementProvider>
+        <div
+          style={variables}
+          className={`app-shell ${preferences.dim ? "manual-dim" : ""} ${preferences.reducedMotion ? "reduced-motion" : ""} ${preferences.flipped ? "flipped" : ""}`}
+        >
+          <PwaRegistration />
+          <a className="skip-link" href="#main">
+            Přejít k obsahu
+          </a>
+          <DashboardHeader />
+          {path !== "/recepty" && (isError || !online || stale) && (
+            <div className="connection-banner" role="status">
+              <WifiOff size={16} />
+              <span>
+                {!online
+                  ? "Internet není dostupný. Připojení obnovíme automaticky."
+                  : stale
+                    ? "Čekáme na čerstvá měření z ESP32."
+                    : error?.message || "ESP32 se zatím neozvalo."}
+              </span>
+              <button
+                aria-label="Obnovit měření"
+                onClick={() => void refetch()}
+              >
+                <RefreshCw size={16} />
+              </button>
+            </div>
+          )}
+          <main id="main">{children}</main>
+          <footer className="navigation-dock">
+            <span className="dock-caption">
+              VÁŠ DOMOV
+              <br />
+              <b>V ROVNOVÁZE.</b>
             </span>
-            <button aria-label="Obnovit měření" onClick={() => void refetch()}>
-              <RefreshCw size={16} />
-            </button>
-          </div>
-        )}
-        <main id="main">{children}</main>
-        <footer className="navigation-dock">
-          <span className="dock-caption">
-            VÁŠ DOMOV
-            <br />
-            <b>V ROVNOVÁZE.</b>
-          </span>
-          <Navigation />
-          <span className="dock-signature">
-            <span className="status-dot" /> HOME / 03
-          </span>
-        </footer>
-        <WeatherEffects />
-      </div>
+            <Navigation />
+            <span className="dock-signature">
+              <span className="status-dot" /> HOME / 03
+            </span>
+          </footer>
+          <WeatherEffects />
+        </div>
+      </MorningAnnouncementProvider>
     </ExperienceProvider>
   );
 }

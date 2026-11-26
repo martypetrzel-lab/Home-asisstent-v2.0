@@ -155,4 +155,5 @@ export interface Preferences {
   saverAfter: number;
   reducedMotion: boolean;
   weatherEffects: boolean;
+  morningAnnouncement: boolean;
 }

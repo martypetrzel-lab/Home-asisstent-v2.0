@@ -19,6 +19,7 @@ import { useExperience } from "@/components/home-experience";
 import { FullscreenButton } from "@/components/app-shell";
 import { LiveAccess } from "@/components/live-access";
 import { previewWeather } from "@/components/weather-effects";
+import { MorningAnnouncementSettings } from "@/components/morning-announcement";
 import { PageIntro } from "@/components/pages";
 import { time } from "@/lib/utils";
 function Toggle({
@@ -291,6 +292,9 @@ export function SettingsPanel() {
           )}
           {tab === "clock" && (
             <>
+              <Setting title="Ranní hlášení v 5:30">
+                <MorningAnnouncementSettings />
+              </Setting>
               <Setting title="Domov přechází do klidu">
                 <Toggle
                   label="Automatické noční hodiny"
