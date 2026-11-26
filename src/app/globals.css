@@ -3665,3 +3665,34 @@ html[data-theme="light"] .home-landscape {
     min-width: 0;
   }
 }
+.recipe-category-open .recipe-category {
+  min-height: 64px;
+  padding: 14px;
+  grid-template-columns: 24px 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+.recipe-category-open .recipe-category svg {
+  grid-column: 1;
+  grid-row: 1;
+  width: 22px;
+}
+.recipe-category-open .recipe-category strong {
+  font-size: 16px;
+}
+.recipe-category-open .recipe-category > span {
+  display: none;
+}
+.recipe-category-open .recipe-category small {
+  grid-column: 3;
+  grid-row: 1;
+}
+@media (max-width: 640px) {
+  .recipe-category-open .recipe-category {
+    grid-template-columns: 24px 1fr;
+  }
+  .recipe-category-open .recipe-category small {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}

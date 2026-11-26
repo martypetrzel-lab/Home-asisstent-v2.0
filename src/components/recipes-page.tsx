@@ -184,7 +184,7 @@ export function RecipesPage() {
         .includes(search.toLocaleLowerCase("cs")),
   );
   return (
-    <div className="recipes-page">
+    <div className={`recipes-page ${category ? "recipe-category-open" : ""}`}>
       <PageIntro
         eyebrow="VAŠE KUCHAŘKA"
         title="Recepty"
