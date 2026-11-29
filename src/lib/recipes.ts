@@ -3,6 +3,7 @@ export const mealCategories = [
   { id: "snack", label: "Svačina", description: "Něco malého mezi jídly" },
   { id: "lunch", label: "Oběd", description: "Hlavní jídlo dne" },
   { id: "dinner", label: "Večeře", description: "Na závěr dne" },
+  { id: "baking", label: "Pečení", description: "Sladké i slané z trouby" },
 ] as const;
 export type MealCategory = (typeof mealCategories)[number]["id"];
 export type RecipeInput = {

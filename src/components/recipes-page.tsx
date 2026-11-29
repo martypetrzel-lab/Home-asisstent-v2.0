@@ -5,6 +5,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import {
   ArrowLeft,
   BookOpen,
+  CakeSlice,
   Coffee,
   Cookie,
   Moon,
@@ -25,7 +26,7 @@ import {
   type RecipeSummary,
 } from "@/lib/recipes";
 
-const icons = [Coffee, Cookie, Soup, Moon];
+const icons = [Coffee, Cookie, Soup, Moon, CakeSlice];
 function recipeCount(count: number) {
   return `${count} ${count === 1 ? "recept" : count >= 2 && count <= 4 ? "recepty" : "receptů"}`;
 }

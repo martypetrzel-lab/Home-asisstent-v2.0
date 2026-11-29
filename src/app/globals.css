@@ -3423,7 +3423,7 @@ html[data-theme="light"] .home-landscape {
 }
 .recipe-categories {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
 }
 .recipe-category {
@@ -3619,6 +3619,11 @@ html[data-theme="light"] .home-landscape {
   .recipe-list,
   .recipe-content {
     padding: 18px;
+  }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .recipe-categories {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-width: 640px) {

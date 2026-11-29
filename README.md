@@ -4,7 +4,7 @@
 
 [Animované počasí](docs/ANIMOVANE_POCASI.md): sníh s lopatou, déšť s deštníkem, podzimní listí s foukačem a sezónní zimní panáček. Nastavení obsahuje vypínač i krátké ukázky.
 
-Nově: [sdílený receptář](docs/RECEPTY.md) pro počítač i tablet (Snídaně, Svačina, Oběd, Večeře). Na přání majitele je přístup včetně úprav a relé bez hesla. `DASHBOARD_ACCESS=private` znovu zapne původní přihlášení.
+Nově: [sdílený receptář](docs/RECEPTY.md) pro počítač i tablet (Snídaně, Svačina, Oběd, Večeře, Pečení). Na přání majitele je přístup včetně úprav a relé bez hesla. `DASHBOARD_ACCESS=private` znovu zapne původní přihlášení.
 
 Český ovládací panel: ESP32 → ověřené HTTPS → Railway → tablet nebo telefon. Nový vzhled navržený modelem Astra, sdílené vzkazy, úkoly a nákupy, kuchyňský časovač, české svátky, Open-Meteo, energie, historie a noční spořič 22–5.
 
@@ -20,3 +20,4 @@ Kontroly: `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run te
 Firmware vzniká reprodukovatelně: `py -3 scripts/build-firmware-v3.py`. Soukromá kopie s konfigurací je pouze v ignorovaném `exports/`. Soubory 2.2.3 a starší modulární v2 slouží jako reference, nová verze je v3.
 
 Fyzické nahrání ESP32 není součástí automatické přípravy. Softwarové testy a GPIO ACK nenahrazují ověření kontaktů relé a čidel na konkrétní desce. Výsledky rozlišují simulaci, kompilaci, Railway a hardware.
+
