@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useHome, useTemperature } from "@/hooks/use-home";
 import { HistoryChart } from "@/components/charts/history-chart";
+import { WeatherTemperatureHistory } from "@/components/weather-temperature-history";
 import { ForecastChart } from "@/components/weather/forecast-chart";
 import { HouseholdContent } from "@/components/household";
 import { WeatherSymbol } from "@/components/dashboard/tablet-dashboard";
@@ -231,8 +232,13 @@ export function EnergyPage() {
 export function HistoryPage() {
   const [range, setRange] = useState<HistoryRange>("24h"),
     [metric, setMetric] = useState<
-      "temperature" | "pressure" | "humidity" | "solar" | "production"
-    >("temperature"),
+      | "weatherTemperature"
+      | "temperature"
+      | "pressure"
+      | "humidity"
+      | "solar"
+      | "production"
+    >("weatherTemperature"),
     { data, historyError, mode } = useHome(range);
   return (
     <div className="tab-page">
@@ -247,6 +253,7 @@ export function HistoryPage() {
             <div className="metric-tabs">
               {(
                 [
+                  "weatherTemperature",
                   "temperature",
                   "pressure",
                   "humidity",
@@ -259,7 +266,16 @@ export function HistoryPage() {
                   onClick={() => setMetric(m)}
                   className={m === metric ? "active" : ""}
                 >
-                  {["Teplota", "Tlak", "Vlhkost", "Výkon", "Energie"][i]}
+                  {
+                    [
+                      "Venku · Open-Meteo",
+                      "Teploty čidel",
+                      "Tlak",
+                      "Vlhkost",
+                      "Výkon",
+                      "Energie",
+                    ][i]
+                  }
                 </button>
               ))}
             </div>
@@ -269,6 +285,7 @@ export function HistoryPage() {
             <h2>
               {
                 {
+                  weatherTemperature: "Venkovní teplota · Open-Meteo",
                   temperature: "Teplota doma a venku",
                   pressure: "Tlak uvnitř · BMP280 · hPa",
                   humidity: "Vlhkost venku · DHT22 · %",
@@ -278,10 +295,18 @@ export function HistoryPage() {
               }
             </h2>
             <span className="small-tag">
-              {mode === "demo" ? "SIMULACE" : "SKUTEČNÁ MĚŘENÍ"}
+              {metric === "weatherTemperature"
+                ? "MODELOVÁ TEPLOTA"
+                : mode === "demo"
+                  ? "SIMULACE"
+                  : "SKUTEČNÁ MĚŘENÍ"}
             </span>
           </div>
-          <HistoryChart data={data.history} metric={metric} range={range} />
+          {metric === "weatherTemperature" ? (
+            <WeatherTemperatureHistory range={range} />
+          ) : (
+            <HistoryChart data={data.history} metric={metric} range={range} />
+          )}
           <p className="note">
             {metric === "production" && !data.solar.directionConfirmed
               ? "Odvozená energie je neověřená, dokud není potvrzen směr INA219. "
