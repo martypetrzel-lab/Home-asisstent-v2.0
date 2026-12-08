@@ -1,8 +1,9 @@
 import { temperatureHistory } from "@/lib/weather-history";
 import { validLocation } from "@/lib/weather-history-source";
-import { jsonResponse } from "@/lib/server-auth";
+import { jsonResponse, dashboardAccess } from "@/lib/server-auth";
 export const runtime = "nodejs";
 export async function GET(request: Request) {
+  if (!dashboardAccess(request)) return jsonResponse({error:"Nejprve se přihlaste."},401);
   let location: string, hours: number;
   try {
     location = validLocation(request);
