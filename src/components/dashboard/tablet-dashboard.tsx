@@ -85,7 +85,7 @@ export function TabletDashboard() {
             <div className="outdoor-reading">
               <span>
                 <Trees size={16} />
-                Venku
+                Venku · Open-Meteo
               </span>
               <strong>
                 {data.outdoor.temperature == null
@@ -161,7 +161,7 @@ export function TabletDashboard() {
             {data.indoor.temperature == null
               ? "Čekáme na čerstvá měření"
               : "Vlastní senzory · skutečné klima"}
-            <span>BMP280 · DHT22</span>
+            <span>Uvnitř BMP280 · teplota venku Open-Meteo</span>
           </div>
         </section>
         <section className="weather-scene">

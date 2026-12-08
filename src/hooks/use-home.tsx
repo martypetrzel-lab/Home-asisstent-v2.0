@@ -309,6 +309,15 @@ export function useHome(range: HistoryRange = "24h") {
       weatherQuery.data,
       weatherQuery.isError || !online,
     );
+  // Temporary source until the replacement outdoor sensor is installed.
+  if (preferences.mode === "live")
+    data = {
+      ...data,
+      outdoor: {
+        ...data.outdoor,
+        temperature: data.weather.stale ? null : data.weather.temperature,
+      },
+    };
   return {
     ...query,
     weatherError: weatherQuery.error,
