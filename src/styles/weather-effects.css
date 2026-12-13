@@ -87,7 +87,8 @@
 }
 .dog-leg-near-back,
 .dog-leg-far-back {
-  transform-origin: 50px 75px;
+  transform-origin: 50px 72px;
+  animation-name: dog-hind-step;
 }
 .dog-leg-near-front,
 .dog-leg-far-front {
@@ -219,6 +220,14 @@
   }
   to {
     transform: rotate(15deg);
+  }
+}
+@keyframes dog-hind-step {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(10deg);
   }
 }
 @keyframes dog-bob {

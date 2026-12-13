@@ -48,9 +48,9 @@ export function WhiteShepherd({ scene }: { scene: WeatherScene }) {
         </g>
         <g className="dog-leg dog-leg-far-back">
           <path
-            d="m53 73-3 15 10 16-9 2"
+            d="m53 72 11 12-11 12 3 10h9"
             stroke="#afc0ca"
-            strokeWidth="8"
+            strokeWidth="6"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -78,10 +78,10 @@ export function WhiteShepherd({ scene }: { scene: WeatherScene }) {
         />
         <g className="dog-leg dog-leg-near-back">
           <path
-            d="m48 75 13 14-9 17h-9"
-            stroke="#f8fbfc"
-            strokeWidth="9"
-            strokeLinecap="round"
+            d="M43 68c10-1 18 7 21 15L53 96l1 7h7q5 1 4 5H48l-3-12 9-12-14-4Z"
+            fill="#f8fbfc"
+            stroke="#c5d1d7"
+            strokeWidth="1.2"
             strokeLinejoin="round"
           />
         </g>
