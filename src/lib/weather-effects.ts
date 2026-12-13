@@ -1,5 +1,6 @@
 import type { WeatherCurrent, WeatherHourly } from "@/types";
-export type WeatherScene = "snow" | "rain" | "leaves" | "winter" | "none";
+export type WeatherScene =
+  "snow" | "rain" | "leaves" | "winter" | "walk" | "none";
 const snowCodes = new Set([71, 73, 75, 77, 85, 86]);
 const rainCodes = new Set([
   51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99,
@@ -47,5 +48,5 @@ export function weatherScene(
     ? "leaves"
     : [12, 1, 2].includes(month)
       ? "winter"
-      : "none";
+      : "walk";
 }

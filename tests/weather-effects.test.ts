@@ -44,7 +44,7 @@ test("weather animation ignores stale data and distant forecasts; season follows
   );
   for (const [stamp, scene] of [
     ["2026-11-30T23:30:00Z", "winter"],
-    ["2026-07-01T10:00:00Z", "none"],
+    ["2026-07-01T10:00:00Z", "walk"],
   ]) {
     const time = Date.parse(stamp);
     assert.equal(

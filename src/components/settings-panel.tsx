@@ -208,14 +208,15 @@ export function SettingsPanel() {
               <Setting title="Počasí, které ožívá">
                 <Toggle
                   label="Animované počasí"
-                  description="Na přehledu podle Open-Meteo a nejbližší hodiny: sníh, déšť, podzimní listí a zimní panáček. Nastavení platí pro tento tablet nebo počítač."
+                  description="Na přehledu podle Open-Meteo a nejbližší hodiny: bílý švýcarský ovčák dovádí ve sněhu, běhá v pláštěnce, honí listí nebo nosí míček. Nastavení platí pro tento tablet nebo počítač."
                   checked={p.weatherEffects}
                   onChange={(weatherEffects) => update({ weatherEffects })}
                 />
                 <p className="note">
-                  Panáček chodí nad spodním menu. V hodinách a při omezení
-                  pohybu jsou efekty vypnuté. Zimní úklid bez vloček je sezónní
-                  dekorace, nikoli informace o sněhové pokrývce.
+                  Ovčák se pohybuje nad spodním menu. V zimě bez srážek čmuchá a
+                  je mu vidět dech; na jaře a v létě nosí míček. Jde o sezónní
+                  dekoraci, nikoli údaj o sněhové pokrývce. V hodinách a při
+                  omezení pohybu jsou efekty vypnuté.
                 </p>
                 <div
                   className="weather-preview-controls"
@@ -226,7 +227,8 @@ export function SettingsPanel() {
                       ["snow", "Sněžení"],
                       ["leaves", "Listí"],
                       ["rain", "Déšť"],
-                      ["winter", "Zimní úklid"],
+                      ["winter", "Zimní čmuchání"],
+                      ["walk", "Procházka s míčkem"],
                     ] as const
                   ).map(([scene, label]) => (
                     <button

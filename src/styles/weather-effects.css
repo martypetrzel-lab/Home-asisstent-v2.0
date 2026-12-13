@@ -51,46 +51,86 @@
   opacity: 0.3;
   animation-name: weather-rain-fall;
 }
-.caretaker-track {
+
+.dog-track {
   position: absolute;
   left: 0;
   right: 0;
   bottom: max(79px, calc(env(safe-area-inset-bottom) + 76px));
-  height: 110px;
+  height: 100px;
 }
-.caretaker-traveler {
+.dog-traveler {
   position: absolute;
-  left: -140px;
-  width: 108px;
-  height: 115px;
-  animation: caretaker-crossing 100s -12s linear infinite;
+  left: -180px;
+  width: 168px;
+  height: 84px;
+  animation: dog-crossing 100s -12s linear infinite;
 }
-.caretaker-facing {
-  animation: caretaker-turn 100s -12s step-end infinite;
+.dog-facing {
+  animation: dog-turn 100s -12s step-end infinite;
 }
-.weather-caretaker {
-  width: 108px;
-  height: 115px;
+.weather-dog {
+  width: 168px;
+  height: 84px;
   overflow: visible;
 }
-.caretaker-body {
-  animation: caretaker-bob 0.65s ease-in-out infinite alternate;
+.dog-body {
+  animation: dog-bob 0.7s ease-in-out infinite alternate;
 }
-.caretaker-leg {
+.dog-tail {
+  transform-origin: 42px 65px;
+  animation: dog-wag 0.6s ease-in-out infinite alternate;
+}
+.dog-leg {
   transform-box: view-box;
-  transform-origin: 53px 77px;
-  animation: caretaker-step 0.65s ease-in-out infinite alternate;
+  animation: dog-step 0.7s ease-in-out infinite alternate;
 }
-.leg-back {
-  animation-delay: -0.65s;
+.dog-leg-near-back,
+.dog-leg-far-back {
+  transform-origin: 50px 75px;
 }
-.caretaker-shovel {
-  transform-box: view-box;
-  transform-origin: 65px 58px;
-  animation: caretaker-shovel 1.3s ease-in-out infinite alternate;
+.dog-leg-near-front,
+.dog-leg-far-front {
+  transform-origin: 110px 72px;
 }
-.caretaker-gust {
-  animation: caretaker-gust 0.6s ease-in-out infinite alternate;
+.dog-leg-far-back,
+.dog-leg-near-front {
+  animation-delay: -0.7s;
+}
+.scene-snow .dog-body {
+  animation-name: dog-hop;
+}
+.scene-snow .dog-leg {
+  animation-duration: 0.45s;
+}
+.scene-snow .dog-leg-far-back,
+.scene-snow .dog-leg-near-front {
+  animation-delay: -0.45s;
+}
+.dog-tracks {
+  animation: dog-tracks 1.4s linear infinite;
+}
+.scene-rain .dog-body,
+.scene-rain .dog-leg {
+  animation-duration: 0.4s;
+}
+.scene-rain .dog-leg-far-back,
+.scene-rain .dog-leg-near-front {
+  animation-delay: -0.4s;
+}
+.dog-splash {
+  animation: dog-splash 0.8s ease-out infinite;
+}
+.scene-winter .dog-head {
+  transform-origin: 116px 43px;
+  animation: dog-sniff 4s ease-in-out infinite;
+}
+.dog-breath {
+  animation: dog-breath 4s ease-out infinite;
+}
+.dog-leaf {
+  transform-origin: 166px 83px;
+  animation: dog-leaf 1.8s ease-in-out infinite alternate;
 }
 .weather-preview-controls {
   display: flex;
@@ -147,20 +187,21 @@
     transform: translate3d(-100px, calc(100dvh - 70px), 0) rotate(12deg);
   }
 }
-@keyframes caretaker-crossing {
-  0% {
+
+@keyframes dog-crossing {
+  0%,
+  100% {
     transform: translateX(0);
   }
   40%,
   50% {
-    transform: translateX(calc(100vw + 280px));
+    transform: translateX(calc(100vw + 360px));
   }
-  90%,
-  100% {
+  90% {
     transform: translateX(0);
   }
 }
-@keyframes caretaker-turn {
+@keyframes dog-turn {
   0%,
   100% {
     transform: scaleX(1);
@@ -172,15 +213,15 @@
     transform: scaleX(1);
   }
 }
-@keyframes caretaker-step {
+@keyframes dog-step {
   from {
-    transform: rotate(-17deg);
+    transform: rotate(-15deg);
   }
   to {
-    transform: rotate(17deg);
+    transform: rotate(15deg);
   }
 }
-@keyframes caretaker-bob {
+@keyframes dog-bob {
   from {
     transform: translateY(-1px);
   }
@@ -188,22 +229,75 @@
     transform: translateY(1px);
   }
 }
-@keyframes caretaker-shovel {
-  from {
-    transform: rotate(-3deg);
+@keyframes dog-hop {
+  0%,
+  100% {
+    transform: translateY(0);
   }
-  to {
-    transform: rotate(5deg);
+  50% {
+    transform: translateY(-7px) rotate(-2deg);
   }
 }
-@keyframes caretaker-gust {
+@keyframes dog-wag {
   from {
-    opacity: 0.2;
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(13deg);
+  }
+}
+@keyframes dog-sniff {
+  0%,
+  30%,
+  100% {
+    transform: rotate(0);
+  }
+  55%,
+  75% {
+    transform: rotate(22deg) translateY(5px);
+  }
+}
+@keyframes dog-breath {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.4;
+    transform: translateX(0);
+  }
+  65% {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+@keyframes dog-tracks {
+  from {
+    opacity: 0.5;
     transform: translateX(0);
   }
   to {
-    opacity: 0.8;
-    transform: translateX(4px);
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+}
+@keyframes dog-splash {
+  from {
+    opacity: 0.6;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes dog-leaf {
+  from {
+    transform: translate(0, 0) rotate(-20deg);
+  }
+  to {
+    transform: translate(5px, -18px) rotate(35deg);
   }
 }
 @media (max-width: 640px) {
@@ -211,13 +305,13 @@
     top: 78px;
     right: 10px;
   }
-  .caretaker-track {
+  .dog-track {
     bottom: 83px;
   }
-  .weather-caretaker,
-  .caretaker-traveler {
-    width: 90px;
-    height: 96px;
+  .weather-dog,
+  .dog-traveler {
+    width: 140px;
+    height: 70px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
